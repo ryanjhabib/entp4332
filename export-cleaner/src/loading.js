@@ -12,6 +12,10 @@ const FACT_INTERVAL = 20_000;
 const MESSAGE_INTERVAL = 8_000;
 const DOT_INTERVAL = 600;
 const PROGRESS_DURATION = 180;
+// The time left is only shown once this many files and seconds are behind it:
+// earlier, one slow PDF or huge image swings the guess by hours.
+const ETA_AFTER_FILES = 10;
+const ETA_AFTER_MS = 20_000;
 
 // Reuse the intro's identity so the wordmark and copy stay identical. Waitlist's
 // place at the top right is Cancel here (main.js).
@@ -111,8 +115,9 @@ export function startScan() {
 
 export function scannedFile(done, total) {
   updateLoading(15 + 83 * done / Math.max(1, total));
-  if (done < 2) return;
-  const seconds = (performance.now() - scanStarted) / done * (total - done) / 1000;
+  const elapsed = performance.now() - scanStarted;
+  if (done < ETA_AFTER_FILES || elapsed < ETA_AFTER_MS) return;
+  const seconds = elapsed / done * (total - done) / 1000;
   showEta(seconds < 60
     ? 'Less than a minute remains'
     : `Approximately ${Math.ceil(seconds / 60)} min. ${Math.ceil(seconds / 60) === 1 ? 'remains' : 'remain'}`);
