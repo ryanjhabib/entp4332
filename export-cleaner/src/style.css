@@ -206,7 +206,8 @@ button {
 }
 
 /* Waitlist (and Back on the join screen) mirrors the brand on the right: same type, same row. */
-.waitlist-open {
+.waitlist-open,
+.loading-cancel {
   grid-column: -2 / -1;
   grid-row: 1;
   justify-self: end;

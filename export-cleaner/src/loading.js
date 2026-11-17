@@ -13,8 +13,11 @@ const MESSAGE_INTERVAL = 8_000;
 const DOT_INTERVAL = 600;
 const PROGRESS_DURATION = 180;
 
-// Reuse the intro's identity so the wordmark and copy stay identical.
-$('#loading').prepend($('.entry-header').cloneNode(true));
+// Reuse the intro's identity so the wordmark and copy stay identical. Waitlist's
+// place at the top right is Cancel here (main.js).
+const header = $('.entry-header').cloneNode(true);
+Object.assign(header.querySelector('.waitlist-open'), { className: 'loading-cancel', id: 'loading-cancel', textContent: 'Cancel' });
+$('#loading').prepend(header);
 
 let frame = 0;
 let timers = [];

@@ -1,5 +1,5 @@
-// The Mac app waitlist. "Waitlist" (top right of home and loading) opens the
-// join screen; Enter in its email band adds the address to the `waitlist`
+// The Mac app waitlist. "Waitlist" (top right of home) opens the join screen,
+// and Back returns home; Enter in its email band adds the address to the `waitlist`
 // table in Supabase. Only the email is sent, nothing about the user's files.
 // The table's Row Level Security lets visitors add a row but never read one.
 
@@ -10,28 +10,14 @@ const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 const intro = $('#join-intro');
 const email = $('#join-email');
-let back = 'start'; // the screen Waitlist was pressed on
 
-function leave() {
-  show(back);
-}
+const leave = () => show('start');
 
-// For a scan finishing: shows `id`, unless the waitlist is open, which isn't
-// left mid-email; its Back then goes to `id` instead of the screen it came from.
-export function showAfterWaitlist(id) {
-  if ($('#join').hidden) return show(id);
-  back = id;
-}
-
-// Delegated: loading.js copies the home header, Waitlist included, onto the loading screen.
-document.addEventListener('click', async (event) => {
-  const button = event.target.closest('.waitlist-open');
-  if (!button) return;
-  if (button.id === 'join-back') return leave();
-  back = button.closest('.screen').id;
+$('#start .waitlist-open').addEventListener('click', async () => {
   await show('join');
   email.focus();
 });
+$('#join-back').addEventListener('click', leave);
 
 email.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') leave();

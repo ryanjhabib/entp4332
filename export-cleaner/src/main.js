@@ -11,7 +11,7 @@ import { prepareModel } from './embed.js';
 import { MEDIA_TYPES, setUpMediaField } from './media.js';
 import { getFolder, folderRecord, saveFolder, savedFiles, saveFile, pruneFiles, forgetFolder, forgetStale, claimFolder } from './store.js';
 import { setUpCursor } from './cursor.js';
-import { showAfterWaitlist } from './waitlist.js';
+import './waitlist.js';
 import { loopLine, loopOnHover } from './loop.js';
 import { startLoading, updateLoading, startScan, scannedFile, finishLoading, failLoading } from './loading.js';
 
@@ -189,7 +189,7 @@ async function loadFolder(dir) {
   } else regroup();
   await finishLoading();
   scanning = false;
-  if (files === state.files) showAfterWaitlist('files');
+  if (files === state.files) show('files');
 }
 
 // The saved families, when every file is still in one of them.
@@ -463,6 +463,9 @@ function showThumb(entry) {
 $('#choose').addEventListener('click', chooseFolder);
 $('#choose-again').addEventListener('click', goHome);
 $('#loading-retry').addEventListener('click', chooseFolder);
+// Stops a scan by starting over; every file finished is saved, so opening the
+// folder again carries on from there.
+$('#loading-cancel').addEventListener('click', goHome);
 // Where Compare picks up: the family it was last on if that still has versions
 // to decide, otherwise the first family in the overview's order that does.
 function nextFamily() {
