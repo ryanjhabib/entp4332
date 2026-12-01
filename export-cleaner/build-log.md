@@ -1,4 +1,4 @@
-# Build log: Export Cleaner
+# Build log: final_final
 
 Every break gets an entry: the exact error or symptom, the cause, the fix, and any dead ends on the way.
 
@@ -573,3 +573,11 @@ Twelve fixes, one commit each (81d6589 to 0ca8761), checked in Chromium; symptom
 - **Summary double-click:** ignores `event.detail > 1`, like `onChoice`.
 - **Testing notes:** Vite reloads the first page after an edit, so the harness waits 1.5s and reloads. A background dev server stops after 30 minutes in this environment.
 - **New bug found:** a type chosen while the bar runs to 100% hangs the loading screen (see TESTING.md).
+
+## Cancel on the loading screen, a steadier time left, and the name final_final (2026-11-17 to 2026-12-01)
+
+- **Cancel (6d9ec95):** the loading screen's copy of the home header turns Waitlist into Cancel, which goes home. Every finished file is already saved, so opening the folder again carries on. At 1440px Cancel sits at 1373–1416 × 24–42, where Waitlist was 1367–1416 × 24–42 (16px EB Garamond 500). A cancelled 14-file scan kept 10 files. The waitlist's "Back returns to Families" code went with it, since the waitlist can no longer be opened mid-scan.
+- **Time left (f8b8cc4):** stays "Estimating time remaining" until 10 files and 20 seconds are behind it. Before, the first few files (one slow PDF or a huge image) swung the guess by hours: Ryan saw 544 min at 18%, then 4, then 11. In a 30-photo test the number first showed at 22.3s.
+- **Name final_final (337d804):** Ryan picked final_final for his presentation (the `final_final_v3.png` joke; it names the main job, finding the final). All 10 spots in `index.html` and the "already open in another tab" warning. The name is 64.6px wide at 16px EB Garamond Medium, down from 96.6px for "Export Cleaner"; right-aligned copies keep their right edge at 1416.
+  - **Kept:** the saved-progress names IndexedDB `syca`, the `syca-folder` tab key and its Web Lock. Renaming them would start every scanned folder over. The `export-cleaner` folder, `syca.vercel.app` and the Mac app's `appId` (`com.ryanjhabib.exportcleaner`; macOS ties folder permissions to it, and bundle IDs don't allow underscores) also stay.
+  - **Notes:** titles and current descriptions say final_final. Dated entries that record what a screen said at the time (Syca on 2026-11-02, Export Cleaner after 2026-11-03) were left as written.

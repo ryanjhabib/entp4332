@@ -1,4 +1,4 @@
-# What Export Cleaner has been tested on
+# What final_final has been tested on
 
 A running record of every kind of folder and file the app has been run on, what each one checked, and how it went. Newest at the bottom. The test folders live in `test-images/` (git-ignored, never committed); Ryan's real folders stay where they are.
 

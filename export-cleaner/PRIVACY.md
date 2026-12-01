@@ -1,6 +1,6 @@
 # Privacy and personal data: working notes
 
-Last source review: **2026-11-02**. Product name: **Syca** (working name; repository name: Export Cleaner).
+Last source review: **2026-11-02**. Product name: **final_final** (since 2026-12-01; before that Syca, then Export Cleaner; repository name: Export Cleaner).
 
 These are internal product and engineering notes. They record the intended privacy direction, current evidence, and unfinished checks. They are not a public privacy policy or a finding of legal compliance. Keep verified behaviour separate from proposed requirements and untested assumptions.
 

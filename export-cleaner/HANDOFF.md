@@ -1,4 +1,4 @@
-# Export Cleaner: handoff (2026-11-01)
+# final_final: handoff (2026-11-01)
 
 State of the app at the hand-over from Claude Code to Codex. Read this, then `INSIGHTS.md` (what to improve and why), `TESTING.md` (what's been tested) and `build-log.md` (every decision and break, with numbers).
 

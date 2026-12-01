@@ -1,4 +1,4 @@
-# CLAUDE.md: Syca (Export Cleaner)
+# CLAUDE.md: final_final (Export Cleaner)
 
 Instructions for Claude Code working on this app. What the product is and why: `prd.md`.
 

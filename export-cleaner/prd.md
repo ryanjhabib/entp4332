@@ -1,6 +1,6 @@
-# PRD: Syca (Export Cleaner)
+# PRD: final_final (Export Cleaner)
 
-**PRODUCT:** Syca, a Chrome web app that finds every version of the same piece of work in a folder and helps you pick the final. Working name in the repo: Export Cleaner.
+**PRODUCT:** final_final, a Chrome web app that finds every version of the same piece of work in a folder and helps you pick the final. Working name in the repo: Export Cleaner.
 
 **USER:** Designers and photographers whose export folders (Lightroom exports, Downloads, portfolio folders) fill up with versions of the same piece: re-edits months apart, crops, re-layouts, PDF and PNG twins, colour and B&W copies.
 
@@ -13,7 +13,7 @@
 ## The steps the user moves through
 
 1. **Open a folder.** Drag it onto the start screen or choose it. The folder opens read-only, and the scan starts straight away.
-2. **Describe the media type.** One line, e.g. "my Lightroom exports" or "brand deck". Syca picks the closest of eight types (Mixed, Photographs, Mockups, Graphic & Type, Documents, Screenshots, Product Images, User Interface), and the type sets how strictly files are grouped (Loose 75%, Balanced 80%, Strict 88% similarity).
+2. **Describe the media type.** One line, e.g. "my Lightroom exports" or "brand deck". final_final picks the closest of eight types (Mixed, Photographs, Mockups, Graphic & Type, Documents, Screenshots, Product Images, User Interface), and the type sets how strictly files are grouped (Loose 75%, Balanced 80%, Strict 88% similarity).
 3. **Wait for the scan.** One loading screen with a percentage, time remaining and rotating facts.
 4. **Families.** Every set of versions, then the solos (files with no other version). Filter by All / Sets / Solos.
 5. **Compare.** Inside one family at a time: two versions side by side with their details (export date, shot date, size). Pick the better one and the next version comes in, until one is left. Click a frame to see it full size; Space opens a flick preview through every version, oldest to newest.
@@ -38,7 +38,7 @@
 
 ## Extensions
 
-| Extension | What it does in Syca | Why this way |
+| Extension | What it does in final_final | Why this way |
 |---|---|---|
 | **AI layer** | Three AI models run inside the browser: DINOv2 small (an image model that judges whether two files are the same piece), Tesseract (reads text inside images) and MiniLM (matches the typed media-type description to a type). | **Privacy:** folders hold client work and personal photos, and nothing is uploaded. **Cost:** no per-request fees; a 1,286-photo folder costs nothing to scan. **Right tool:** "is this the same picture?" is an image-matching job, not a chatbot job. **Safety:** the image model doesn't follow instructions, so hidden text in a file can't redirect it (prompt injection). |
 | **Database** | Saved progress in IndexedDB (M5); Mac app waitlist in Supabase (M6, planned). | Scan results describe the user's private files, so they stay on the user's computer. The waitlist holds only an email address, so it can live on a server. |
@@ -96,4 +96,4 @@ Recorded with the date they were set aside.
 
 1. Fix crops and zooms with multi-scale matching (compare zoomed-in crops as well as the whole frame).
 2. Compare a centre crop as well as the whole frame, so screenshots of different pieces in the same page frame stop merging.
-3. The Mac app (Syca as a desktop app) that watches export folders in the background.
+3. The Mac app (final_final as a desktop app) that watches export folders in the background.
